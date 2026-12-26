@@ -1,39 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<CheatTable CheatEngineTableVersion="42">
+<CheatTable CheatEngineTableVersion="52">
   <CheatEntries>
     <CheatEntry>
-      <ID>2</ID>
-      <Description>"Host_Error_fix"</Description>
+      <ID>0</ID>
+      <Description>"Host_Error to Warning"</Description>
       <VariableType>Auto Assembler Script</VariableType>
       <AssemblerScript>[ENABLE]
-aobscanmodule(Host_Error_call,engine.dll,E9 ? ? ? ? 48 8B 00 48 83 C4 20 5B 48 FF 60 68)
-alloc(newmem,$1000,Host_Error_call)
+{$lua}
+if not syntaxcheck then
+  local a = AOBScanModuleUnique("engine.dll", "E9 ? ? ? ? 48 8B 00 48 83 C4 20 5B 48 FF 60 68")
+  if not a then error("Signature not found") end
 
-registersymbol(Host_Error_call)
-registersymbol(Host_Error_call_orig)
+  local t = a + 5 + readInteger(a + 1, true)
+  local mem = allocateMemory(0x1000, t)
+  if not mem then error("Memory allocation failed") end
 
-label(Host_Error_call_orig)
+  registerSymbol("Host_Error", t)
+  registerSymbol("newmem", mem)
+end
+{$asm}
+
+registersymbol(Host_Error_orig)
+label(Host_Error_orig)
+label(prefix_str)
 label(return)
 
 newmem:
+  push rcx
+  push rdx
+  push r8
+  push r9
+  sub rsp, 28
+
+  lea rcx, [prefix_str]
+  call tier0.Msg
+
+  add rsp, 28
+  pop r9
+  pop r8
+  pop rdx
+  pop rcx
+
   jmp tier0.Warning
 
-Host_Error_call_orig:
-  readmem(Host_Error_call, 5)
+prefix_str:
+  db 'Host_Error: ', 0
+
+Host_Error_orig:
+  readmem(Host_Error, 14)
   jmp return
 
-Host_Error_call:
+Host_Error:
   jmp newmem
+  nop 9
 
 return:
 
 [DISABLE]
-Host_Error_call:
-  readmem(Host_Error_call_orig, 5)
+Host_Error:
+  readmem(Host_Error_orig, 14)
 
-unregistersymbol(Host_Error_call)
-unregistersymbol(Host_Error_call_orig)
-dealloc(newmem)
+unregistersymbol(*)
+dealloc(*)
 </AssemblerScript>
     </CheatEntry>
   </CheatEntries>
