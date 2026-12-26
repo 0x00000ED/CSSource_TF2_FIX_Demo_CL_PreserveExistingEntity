@@ -7,7 +7,7 @@
 ![image](https://user-images.githubusercontent.com/13904504/224951488-8bd0b32c-16d0-4df9-8c16-00087ca73511.png)
 
 # How to use:
-1. Install CheatEngine
+1. Install CheatEngine (7.5+)
 2. Download the script
 3. Run the game
 4. Launch CheatEngine and open the game process
