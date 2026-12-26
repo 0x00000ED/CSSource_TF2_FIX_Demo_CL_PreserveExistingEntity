@@ -14,7 +14,7 @@
 5. Run the script and check the box next to Host_Error to Warning
 
 # Note:
-Normally, if you are just watching demos and not joining real VAC secured servers, it can't get you VAC banned
+Normally, if you are just watching demos and not joining real VAC secured servers, it can't get you VAC banned.
 To be extra safe you still can use -insecure launch parameter to disable VAC completely.
 
 ![insecure](https://user-images.githubusercontent.com/13904504/224952012-bf7ccc41-d685-45ac-bd33-38f9afea01e2.png)
