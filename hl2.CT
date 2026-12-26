@@ -6,6 +6,7 @@
       <Description>"Host_Error to Warning"</Description>
       <VariableType>Auto Assembler Script</VariableType>
       <AssemblerScript>[ENABLE]
+// Requires Cheat Engine 7.5+
 {$lua}
 if not syntaxcheck then
   local a = AOBScanModuleUnique("engine.dll", "E9 ? ? ? ? 48 8B 00 48 83 C4 20 5B 48 FF 60 68")
